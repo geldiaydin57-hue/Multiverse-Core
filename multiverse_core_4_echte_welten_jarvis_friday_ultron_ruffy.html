@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MULTIVERSE CORE // 4 ECHTE KI-WELTEN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;800;900&family=Pirata+One&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        hud: ['Orbitron', 'sans-serif'],
+                        pirate: ['Pirata One', 'Cinzel', 'serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #04070f;
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* =============================================================
+           WELT 1: J.A.R.V.I.S. — ARC REACTOR COCKPIT
+           ============================================================= */
+        .world-jarvis-bg {
+            background:
+                radial-gradient(circle at 50% 35%, rgba(14, 165, 233, 0.24), transparent 55%),
+                linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                #030814;
+            background-size: 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+        }
+
+        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+        .ring-cw { animation: spinSlow 24s linear infinite; }
+        .ring-ccw { animation: spinReverse 16s linear infinite; }
+
+        .arc-core-pulse {
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.6), inset 0 0 25px rgba(186, 230, 253, 0.8);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .arc-core-pulse.speaking {
+            animation: arcSpeak 0.45s infinite alternate ease-in-out;
+        }
+        .arc-core-pulse.listening {
+            animation: arcListen 0.8s infinite alternate ease-in-out;
+        }
+        @keyframes arcSpeak {
+            from { transform: scale(0.95); box-shadow: 0 0 35px #38bdf8; }
+            to { transform: scale(1.1); box-shadow: 0 0 80px #7dd3fc, inset 0 0 35px #fff; }
+        }
+        @keyframes arcListen {
+            from { transform: scale(0.96); box-shadow: 0 0 30px #22d3ee; }
+            to { transform: scale(1.08); box-shadow: 0 0 70px #34d399; }
+        }
+
+        /* =============================================================
+           WELT 2: F.R.I.D.A.Y. — NANOTECH HOLODECK GALLERY
+           ============================================================= */
+        .world-friday-bg {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.25), transparent 48%),
+                radial-gradient(circle at 10% 85%, rgba(234, 88, 12, 0.2), transparent 50%),
+                #0a0602;
+        }
+
+        /* =============================================================
+           WELT 3: U.L.T.R.O.N. — OMEGA NEURAL MATRIX & CODE SANDBOX
+           ============================================================= */
+        .world-ultron-bg {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.3), transparent 55%),
+                repeating-linear-gradient(0deg, rgba(255, 42, 85, 0.03) 0px, rgba(255, 42, 85, 0.03) 1px, transparent 1px, transparent 4px),
+                #050103;
+        }
+
+        /* =============================================================
+           WELT 4: MONKEY D. RUFFY — GRAND LINE PIRATE DECK & WANTED POSTER
+           ============================================================= */
+        .world-ruffy-bg {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(250, 204, 21, 0.24), transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(2, 132, 199, 0.35), transparent 55%),
+                linear-gradient(180deg, #07192f 0%, #0b2948 55%, #061426 100%);
+        }
+
+        .wanted-poster {
+            background: linear-gradient(145deg, #f3e5c2 0%, #e4cfa0 55%, #d5b982 100%);
+            color: #2b1d0e;
+            border: 4px solid #5c3d1e;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7), inset 0 0 30px rgba(120, 72, 24, 0.28);
+        }
+
+        /* Markdown */
+        .markdown-body p { margin-bottom: 0.55rem; }
+        .markdown-body p:last-child { margin-bottom: 0; }
+        .markdown-body ul, .markdown-body ol { padding-left: 1.3rem; margin-bottom: 0.55rem; }
+        .markdown-body ul { list-style-type: disc; }
+        .markdown-body ol { list-style-type: decimal; }
+        .markdown-body pre {
+            background: #02050c;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 0.75rem;
+            padding: 0.8rem;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            margin: 0.5rem 0;
+        }
+        .markdown-body code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(15, 23, 42, 0.85);
+            padding: 0.1rem 0.35rem;
+            border-radius: 0.3rem;
+            font-size: 0.85em;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
+    </style>
+</head>
+<body class="world-jarvis-bg antialiased">
+
+    <!-- Toast Benachrichtigungen -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- =========================================================================
+         1. ANMELDE- & ACCOUNT-PORTAL (NUR ANMELDEN WENN ACCOUNT DA, SONST REG / GAST)
+         ========================================================================= -->
+    <div id="auth-portal" class="fixed inset-0 z-40 overflow-y-auto bg-[#030712]/95 backdrop-blur-2xl flex items-center justify-center p-4">
+        <div class="max-w-md w-full my-auto">
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-xs font-mono text-slate-300 mb-3">
+                    <span>💠 JARVIS</span><span>•</span><span>⚡ FRIDAY</span><span>•</span><span>🔴 ULTRON</span><span>•</span><span>👒 RUFFY</span>
+                </div>
+                <h1 class="font-hud text-3xl sm:text-4xl font-black tracking-wider text-white">
+                    MULTIVERSE<span class="text-sky-400">//OS</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1.5">4 komplett eigene KI-Welten • Echte Voice-Chats • Live-Bilder</p>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl">
+                <!-- Tabs -->
+                <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-slate-950 border border-slate-800 mb-6">
+                    <button type="button" onclick="setAuthTab('login')" id="auth-btn-login" class="py-2.5 rounded-xl text-xs font-bold bg-sky-500 text-slate-950 transition">Anmelden</button>
+                    <button type="button" onclick="setAuthTab('register')" id="auth-btn-register" class="py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">Registrieren</button>
+                    <button type="button" onclick="setAuthTab('guest')" id="auth-btn-guest" class="py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">Als Gast</button>
+                </div>
+
+                <!-- ANMELDEN -->
+                <form id="auth-panel-login" onsubmit="event.preventDefault(); doLogin();" class="space-y-4">
+                    <div id="saved-acc-box" class="hidden">
+                        <label class="block text-[11px] font-mono text-slate-400 mb-1.5">VORHANDENE ACCOUNTS:</label>
+                        <div id="saved-acc-chips" class="flex flex-wrap gap-2"></div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Benutzername</label>
+                        <input type="text" id="in-login-user" placeholder="Dein Benutzername..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Passwort</label>
+                        <input type="password" id="in-login-pass" placeholder="••••••••" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-400">
+                    </div>
+                    <p id="err-login" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-3"></p>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-600 hover:from-sky-300 hover:to-blue-500 text-slate-950 font-hud text-xs font-black tracking-wider uppercase shadow-lg transition">
+                        Anmelden & Starten
+                    </button>
+                </form>
+
+                <!-- REGISTRIEREN -->
+                <form id="auth-panel-register" onsubmit="event.preventDefault(); doRegister();" class="space-y-4 hidden">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Avatar wählen</label>
+                        <div id="reg-avatars" class="grid grid-cols-6 gap-2"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Dein Name</label>
+                            <input type="text" id="in-reg-name" placeholder="z.B. Tony" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Benutzername</label>
+                            <input type="text" id="in-reg-user" placeholder="z.B. tony01" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Passwort (min. 4 Zeichen)</label>
+                        <input type="password" id="in-reg-pass" placeholder="••••" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+                    </div>
+                    <p id="err-register" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-3"></p>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-500 text-slate-950 font-hud text-xs font-black tracking-wider uppercase shadow-lg transition">
+                        Account erstellen
+                    </button>
+                </form>
+
+                <!-- GAST -->
+                <div id="auth-panel-guest" class="hidden text-center space-y-4 py-2">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center mx-auto text-2xl">⚡</div>
+                    <div>
+                        <h3 class="font-bold text-white">Direkt als Gast ausprobieren</h3>
+                        <p class="text-xs text-slate-400 mt-1">Alle 4 Welten, Voice-Chats und Bild-Generatoren stehen sofort bereit.</p>
+                    </div>
+                    <button type="button" onclick="doGuestLogin()" class="w-full py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-hud text-xs font-bold uppercase transition">
+                        Als Gast betreten →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         2. HAUPT-APP MIT GLOBALE WELTEN-DOCK & GLOBALEM VOICE-CONTROLLER
+         ========================================================================= -->
+    <div id="app-shell" class="hidden min-h-screen flex flex-col">
+
+        <!-- TOP BAR: WELTEN-WECHSEL + GLOBALER VOICE-CHAT-SCHALTER + PROFIL -->
+        <header class="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-xl border-b border-white/10 px-3 sm:px-6 py-2.5">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+
+                <!-- 4 ECHTE WELTEN WECHSLER -->
+                <div class="grid grid-cols-4 gap-1.5 sm:gap-2 flex-1 sm:flex-initial">
+                    <button onclick="activateWorld('jarvis')" id="nav-jarvis" class="world-nav-btn px-2.5 sm:px-4 py-2 rounded-2xl border border-sky-400 bg-sky-500/20 text-white flex items-center gap-2 transition">
+                        <span class="text-lg">💠</span>
+                        <div class="text-left">
+                            <div class="font-hud text-[11px] sm:text-xs font-black">JARVIS</div>
+                            <div class="text-[9px] font-mono text-sky-300 hidden md:block">Cockpit • Alles fragen</div>
+                        </div>
+                    </button>
+
+                    <button onclick="activateWorld('friday')" id="nav-friday" class="world-nav-btn px-2.5 sm:px-4 py-2 rounded-2xl border border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white flex items-center gap-2 transition">
+                        <span class="text-lg">⚡</span>
+                        <div class="text-left">
+                            <div class="font-hud text-[11px] sm:text-xs font-black">FRIDAY</div>
+                            <div class="text-[9px] font-mono text-amber-300 hidden md:block">Atelier • Bild-Studio</div>
+                        </div>
+                    </button>
+
+                    <button onclick="activateWorld('ultron')" id="nav-ultron" class="world-nav-btn px-2.5 sm:px-4 py-2 rounded-2xl border border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white flex items-center gap-2 transition">
+                        <span class="text-lg">🔴</span>
+                        <div class="text-left">
+                            <div class="font-hud text-[11px] sm:text-xs font-black">ULTRON</div>
+                            <div class="text-[9px] font-mono text-rose-400 hidden md:block">Sandbox • Code & Pro</div>
+                        </div>
+                    </button>
+
+                    <button onclick="activateWorld('ruffy')" id="nav-ruffy" class="world-nav-btn px-2.5 sm:px-4 py-2 rounded-2xl border border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white flex items-center gap-2 transition">
+                        <span class="text-lg">👒</span>
+                        <div class="text-left">
+                            <div class="font-pirate text-sm sm:text-base tracking-wide">RUFFY</div>
+                            <div class="text-[9px] font-mono text-yellow-300 hidden md:block">Piraten-Deck • Spaß</div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- RECHTS: LIVE VOICE-CHAT BUTTON + STIMME AN/AUS + USER -->
+                <div class="flex items-center gap-2">
+                    <!-- Direkt-Sprachchat Button (funktioniert in JEDER Welt!) -->
+                    <button onclick="startOrStopVoiceChat()" id="global-mic-btn"
+                        class="px-3.5 py-2 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-xs font-mono font-bold flex items-center gap-2 transition shadow-lg">
+                        <i data-lucide="mic" id="global-mic-icon" class="w-4 h-4 text-emerald-300"></i>
+                        <span id="global-mic-label">REDEN</span>
+                    </button>
+
+                    <button onclick="toggleSpeechOutput()" id="global-speaker-btn" title="Sprachausgabe umschalten"
+                        class="p-2.5 rounded-2xl bg-slate-900 border border-slate-700 text-sky-300 hover:text-white transition">
+                        <i data-lucide="volume-2" id="global-speaker-icon" class="w-4 h-4"></i>
+                    </button>
+
+                    <button onclick="openUserDialog()" class="px-3 py-2 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-white flex items-center gap-1.5">
+                        <span id="top-avatar">🚀</span>
+                        <span id="top-username" class="hidden sm:inline max-w-[85px] truncate">User</span>
+                    </button>
+
+                    <button onclick="openConfigDialog()" title="Stimmen & API Setup" class="p-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white">
+                        <i data-lucide="settings" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- =====================================================================
+             WELT 1 LAYOUT: J.A.R.V.I.S. — STARK ARC-REACTOR COCKPIT (CHATGPT-ALLESKÖNNER)
+             ===================================================================== -->
+        <section id="world-jarvis" class="world-view flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Links: Rotierender Arc-Reaktor & Live-Themen-Hologramm -->
+            <div class="lg:col-span-5 flex flex-col gap-4">
+                <div class="bg-slate-950/85 border border-sky-500/35 rounded-3xl p-5 flex flex-col items-center text-center relative overflow-hidden shadow-2xl">
+                    <div class="w-full flex items-center justify-between text-[10px] font-mono text-sky-400 mb-3">
+                        <span>MARK LXXXV // HUD</span>
+                        <span id="jarvis-voice-badge" class="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-400/30">STIMME: CHARON</span>
+                    </div>
+
+                    <!-- Rotierender Stark Arc-Reaktor -->
+                    <div class="relative w-44 h-44 flex items-center justify-center my-1">
+                        <div class="ring-cw absolute inset-0 rounded-full border-2 border-dashed border-sky-400/45"></div>
+                        <div class="ring-ccw absolute inset-3 rounded-full border border-cyan-300/60"></div>
+                        <button onclick="startOrStopVoiceChat()" id="jarvis-reactor-orb"
+                            class="arc-core-pulse w-28 h-28 rounded-full bg-gradient-to-br from-cyan-300 via-sky-500 to-blue-900 flex flex-col items-center justify-center text-slate-950 cursor-pointer z-10">
+                            <span class="font-hud text-xs font-black tracking-widest">J.A.R.V.I.S.</span>
+                            <span id="jarvis-orb-sub" class="text-[9px] font-mono font-bold mt-0.5">TIPPEN / REDEN</span>
+                        </button>
+                    </div>
+
+                    <p id="jarvis-status-msg" class="text-xs font-mono text-sky-300 mt-2">Alle Systeme online, Sir. Fragen Sie mich alles.</p>
+
+                    <!-- Live-Themenbild im Hologramm-Rahmen -->
+                    <div class="w-full mt-4 rounded-2xl overflow-hidden border border-sky-400/35 bg-slate-900 relative aspect-video">
+                        <img id="jarvis-live-img" src="" alt="JARVIS Hologramm" class="w-full h-full object-cover">
+                        <div id="jarvis-img-spinner" class="hidden absolute inset-0 bg-slate-950/80 flex items-center justify-center text-xs font-mono text-sky-300">
+                            <span>Hologramm wird projiziert...</span>
+                        </div>
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 to-transparent px-3 py-2 text-left">
+                            <span id="jarvis-img-label" class="text-[11px] font-mono text-sky-200 block truncate">Stark Tower Analyse-Zentrale</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rechts: Stark Wissens-Konsole (ChatGPT-Modus mit Web-Suche) -->
+            <div class="lg:col-span-7 bg-slate-950/85 border border-sky-500/35 rounded-3xl flex flex-col overflow-hidden shadow-2xl min-h-[520px]">
+                <div class="px-5 py-3.5 border-b border-sky-500/20 bg-sky-950/25 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
+                        <span class="font-hud text-xs sm:text-sm font-bold text-white tracking-wider">UNIVERSAL-WISSEN // ALLES FRAGEN</span>
+                    </div>
+                    <button onclick="toggleWebGrounding()" id="btn-jarvis-web" class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300">
+                        🌐 LIVE-WEB: AN
+                    </button>
+                </div>
+
+                <div id="feed-jarvis" class="flex-1 p-4 sm:p-5 overflow-y-auto space-y-3.5 max-h-[56vh]"></div>
+
+                <!-- Schnell-Fragen -->
+                <div class="px-4 py-2 border-t border-sky-500/15 flex gap-2 overflow-x-auto">
+                    <button onclick="sendToCurrentWorld('Erkläre mir Quantencomputer so einfach wie möglich')" class="text-[11px] font-mono px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-200 whitespace-nowrap">Quantencomputer erklären</button>
+                    <button onclick="sendToCurrentWorld('Was sind die spannendsten Nachrichten heute?')" class="text-[11px] font-mono px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-200 whitespace-nowrap">Aktuelle News</button>
+                    <button onclick="sendToCurrentWorld('Erstelle mir einen effektiven Trainingsplan für Zuhause')" class="text-[11px] font-mono px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-200 whitespace-nowrap">Trainingsplan</button>
+                </div>
+
+                <div class="p-3.5 bg-slate-900/90 border-t border-sky-500/25 flex gap-2">
+                    <input type="text" id="input-jarvis" placeholder="Frage J.A.R.V.I.S. was immer du willst..."
+                        class="flex-1 bg-slate-950 border border-sky-500/35 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-400"
+                        onkeydown="if(event.key==='Enter') sendToCurrentWorld()">
+                    <button onclick="sendToCurrentWorld()" class="px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-hud text-xs font-black uppercase transition">
+                        FRAGEN
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             WELT 2 LAYOUT: F.R.I.D.A.Y. — NANOTECH HOLODECK BILD-ATELIER
+             ===================================================================== -->
+        <section id="world-friday" class="world-view hidden flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 flex flex-col gap-5">
+            <!-- Oberes Studio-Banner & Generator-Steuerung -->
+            <div class="bg-[#140d05]/90 border border-amber-500/40 rounded-3xl p-4 sm:p-6 shadow-2xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 text-slate-950 flex items-center justify-center text-2xl font-bold shadow-lg shadow-amber-500/30">
+                            ⚡
+                        </div>
+                        <div>
+                            <h2 class="font-hud text-lg sm:text-xl font-black text-amber-300">F.R.I.D.A.Y. // VISUAL ART ATELIER</h2>
+                            <p class="text-xs text-amber-100/70">Beschreibe jedes beliebige Bild – ich erschaffe es sofort in Ultra-Qualität für dich, Boss!</p>
+                        </div>
+                    </div>
+
+                    <!-- Stil & Format Auswahl -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="friday-style" class="bg-slate-950 border border-amber-500/40 rounded-xl px-3 py-2 text-xs font-mono text-amber-200">
+                            <option value="cinematic photorealistic 8k">🎬 Kino-Realismus</option>
+                            <option value="epic anime illustration vibrant colors">🎌 Anime / Manga Art</option>
+                            <option value="futuristic cyberpunk neon digital art">🌃 Cyberpunk Neon</option>
+                            <option value="3d octane render ultra detailed">🧊 3D Render</option>
+                            <option value="clean modern esports logo vector design">🛡️ Logo / Emblem</option>
+                        </select>
+                        <select id="friday-ratio" class="bg-slate-950 border border-amber-500/40 rounded-xl px-3 py-2 text-xs font-mono text-amber-200">
+                            <option value="16:9">16:9 Breitbild</option>
+                            <option value="1:1">1:1 Quadrat</option>
+                            <option value="9:16">9:16 Hochformat</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Großer Prompt-Balken -->
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input type="text" id="input-friday" placeholder="Was soll F.R.I.D.A.Y. zeichnen? (z.B. Iron Man neben Ruffy auf einem Piratenschiff...)"
+                        class="flex-1 bg-slate-950 border border-amber-500/45 rounded-2xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-amber-400"
+                        onkeydown="if(event.key==='Enter') sendToCurrentWorld()">
+                    <button onclick="sendToCurrentWorld()" id="btn-friday-render"
+                        class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-hud text-xs font-black tracking-wider uppercase shadow-lg shadow-amber-500/30 transition shrink-0">
+                        ✨ BILD ERSCHAFFEN
+                    </button>
+                </div>
+
+                <!-- Stil-Ideen -->
+                <div class="flex flex-wrap gap-2 mt-3">
+                    <button onclick="sendToCurrentWorld('Iron Man Mark 85 Rüstung im Gewitter über New York')" class="text-[11px] font-mono px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200">🦾 Iron Man Gewitter</button>
+                    <button onclick="sendToCurrentWorld('Monkey D. Ruffy Gear 5 lachend unter dem Vollmond')" class="text-[11px] font-mono px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200">👒 Ruffy Gear 5</button>
+                    <button onclick="sendToCurrentWorld('Schwarzer Supersportwagen mit goldenen Felgen in Tokio bei Nacht')" class="text-[11px] font-mono px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200">🏎️ Tokio Supersportwagen</button>
+                    <button onclick="sendToCurrentWorld('Futuristisches Gaming-Zimmer mit Hologramm-Monitoren')" class="text-[11px] font-mono px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200">🎮 Gaming-Setup</button>
+                </div>
+            </div>
+
+            <!-- Große Haupt-Leinwand & Galerie-Strip -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1">
+                <div class="lg:col-span-8 bg-[#140d05]/90 border border-amber-500/35 rounded-3xl p-4 flex flex-col justify-between relative min-h-[380px]">
+                    <div class="relative flex-1 rounded-2xl overflow-hidden bg-black flex items-center justify-center border border-amber-500/20">
+                        <img id="friday-main-canvas" src="" alt="FRIDAY Leinwand" class="max-h-[460px] w-full object-contain">
+                        <div id="friday-loader" class="hidden absolute inset-0 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center gap-2">
+                            <div class="w-10 h-10 rounded-full border-2 border-amber-400 border-t-transparent animate-spin"></div>
+                            <span class="font-hud text-xs text-amber-300 tracking-wider">F.R.I.D.A.Y. RENDERT KUNSTWERK...</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 px-1">
+                        <span id="friday-canvas-caption" class="text-xs font-mono text-amber-200 truncate">Bereit für deine erste Bild-Idee, Boss!</span>
+                        <a id="friday-download-link" href="#" download="friday-creation.png" class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-xs font-mono text-amber-200 flex items-center gap-1.5 shrink-0">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i> Speichern
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Rechts: F.R.I.D.A.Y. Kommentar & Galerie -->
+                <div class="lg:col-span-4 bg-[#140d05]/90 border border-amber-500/35 rounded-3xl p-4 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-hud text-xs font-bold text-amber-300 uppercase mb-3">DEINE BILD-GALERIE</h3>
+                        <div id="friday-gallery-grid" class="grid grid-cols-2 gap-2.5 max-h-[320px] overflow-y-auto pr-1"></div>
+                    </div>
+                    <div id="friday-comment-box" class="mt-4 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-xs text-amber-100">
+                        „Hey Boss! Sag mir einfach per Text oder Mikrofon, was ich für dich erschaffen soll.“
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             WELT 3 LAYOUT: U.L.T.R.O.N. — SPLIT-SCREEN CODE & LIVE-SANDBOX (CLAUDE PRO)
+             ===================================================================== -->
+        <section id="world-ultron" class="world-view hidden flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Links: Omega Befehls-Terminal -->
+            <div class="lg:col-span-6 bg-[#110408]/95 border border-rose-500/45 rounded-3xl flex flex-col overflow-hidden shadow-2xl min-h-[540px]">
+                <div class="px-5 py-3.5 bg-rose-950/35 border-b border-rose-500/30 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="text-base">🔴</span>
+                        <span class="font-hud text-xs sm:text-sm font-black text-rose-400 tracking-wider">U.L.T.R.O.N. // OMEGA ARCHITECT</span>
+                    </div>
+                    <span class="text-[10px] font-mono text-rose-300 px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/30">CLAUDE-ENGINE</span>
+                </div>
+
+                <div id="feed-ultron" class="flex-1 p-4 overflow-y-auto space-y-3.5 max-h-[54vh]"></div>
+
+                <div class="px-4 py-2 border-t border-rose-500/20 flex gap-2 overflow-x-auto">
+                    <button onclick="sendToCurrentWorld('Programmiere ein spielbares Snake-Spiel mit Neon-Design in HTML')" class="text-[11px] font-mono px-3 py-1 rounded-lg bg-rose-500/15 border border-rose-500/35 text-rose-200 whitespace-nowrap">🐍 Snake-Spiel bauen</button>
+                    <button onclick="sendToCurrentWorld('Baue einen modernen Taschenrechner als Web-App')" class="text-[11px] font-mono px-3 py-1 rounded-lg bg-rose-500/15 border border-rose-500/35 text-rose-200 whitespace-nowrap">🧮 Taschenrechner App</button>
+                    <button onclick="sendToCurrentWorld('Erstelle einen professionellen Business- und Marketingplan')" class="text-[11px] font-mono px-3 py-1 rounded-lg bg-rose-500/15 border border-rose-500/35 text-rose-200 whitespace-nowrap">📊 Masterplan</button>
+                </div>
+
+                <div class="p-3.5 bg-black/80 border-t border-rose-500/30 flex gap-2">
+                    <input type="text" id="input-ultron" placeholder="Befiehl Ultron eine App, Code oder komplexe Aufgabe..."
+                        class="flex-1 bg-slate-950 border border-rose-500/40 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-rose-500"
+                        onkeydown="if(event.key==='Enter') sendToCurrentWorld()">
+                    <button onclick="sendToCurrentWorld()" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-hud text-xs font-black uppercase shadow-lg shadow-rose-600/30 transition">
+                        EXECUTE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rechts: Live-App-Vorschau & Themen-Visualisierung -->
+            <div class="lg:col-span-6 bg-[#110408]/95 border border-rose-500/45 rounded-3xl flex flex-col overflow-hidden shadow-2xl min-h-[540px]">
+                <div class="px-4 py-3 bg-rose-950/35 border-b border-rose-500/30 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <button onclick="switchUltronRightTab('preview')" id="ultron-tab-preview" class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-rose-600 text-white">▶ LIVE-VORSCHAU</button>
+                        <button onclick="switchUltronRightTab('visual')" id="ultron-tab-visual" class="px-3 py-1 rounded-lg text-xs font-mono font-bold text-rose-300 hover:bg-rose-500/20">🖼️ THEMEN-BILD</button>
+                    </div>
+                    <span class="text-[10px] font-mono text-rose-300">SANDBOX BEREIT</span>
+                </div>
+
+                <!-- Live Sandbox Iframe -->
+                <div id="ultron-view-preview" class="flex-1 flex flex-col bg-slate-950">
+                    <iframe id="ultron-sandbox-frame" class="w-full flex-1 bg-white"></iframe>
+                </div>
+
+                <!-- Themen-Bild -->
+                <div id="ultron-view-visual" class="hidden flex-1 relative bg-black flex items-center justify-center">
+                    <img id="ultron-live-img" src="" alt="Ultron Matrix" class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 to-transparent p-3">
+                        <span id="ultron-img-label" class="text-xs font-mono text-rose-300">Omega Neural Matrix</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             WELT 4 LAYOUT: MONKEY D. RUFFY — GRAND LINE PIRATEN-DECK & WANTED POSTER
+             ===================================================================== -->
+        <section id="world-ruffy" class="world-view hidden flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Links: Echtes One Piece WANTED-Steckbrief-Poster & Abenteuer-Würfel -->
+            <div class="lg:col-span-5 flex flex-col gap-4">
+                <div class="wanted-poster rounded-2xl p-5 text-center relative">
+                    <div class="font-pirate text-4xl sm:text-5xl tracking-[0.18em] text-[#2b1d0e] leading-none">WANTED</div>
+                    <div class="text-[11px] font-cinzel font-bold tracking-[0.25em] text-[#5c3d1e] mt-1 mb-3">DEAD OR ALIVE</div>
+
+                    <!-- Dynamisches Abenteuer-Bild im Steckbrief-Rahmen -->
+                    <div class="w-full aspect-[16/10] bg-[#2b1d0e] border-2 border-[#5c3d1e] overflow-hidden relative">
+                        <img id="ruffy-live-img" src="" alt="One Piece Szene" class="w-full h-full object-cover">
+                        <div id="ruffy-img-spinner" class="hidden absolute inset-0 bg-black/75 flex items-center justify-center text-xs font-mono text-yellow-300">
+                            Neues Abenteuer wird gezeichnet...
+                        </div>
+                    </div>
+
+                    <div class="font-pirate text-3xl sm:text-4xl tracking-wider text-[#2b1d0e] mt-3">MONKEY D. LUFFY</div>
+                    <div class="flex items-center justify-center gap-2 mt-1 font-cinzel font-black text-lg sm:text-xl text-[#3b2510]">
+                        <span>฿</span>
+                        <span id="ruffy-bounty-val">3,000,000,000-</span>
+                    </div>
+                    <p id="ruffy-scene-caption" class="text-[11px] font-mono text-[#5c3d1e] mt-1">Kapitän der Strohhutbande • Thousand Sunny</p>
+                </div>
+
+                <!-- Piraten-Fun-Aktionen -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="sendToCurrentWorld('Starte ein richtig spannendes Piraten-Abenteuer auf einer neuen Insel mit 3 Auswahlmöglichkeiten!')"
+                        class="p-3 rounded-2xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-xs shadow-lg transition">
+                        🏴‍☠️ Insel-Abenteuer
+                    </button>
+                    <button onclick="sendToCurrentWorld('Erfinde eine komplett verrückte neue Teufelsfrucht extra für mich!')"
+                        class="p-3 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg transition">
+                        🍇 Teufelsfrucht-Check
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rechts: Strohhut Fun-Chat -->
+            <div class="lg:col-span-7 bg-[#06182c]/90 border-2 border-yellow-400/50 rounded-3xl flex flex-col overflow-hidden shadow-2xl min-h-[520px]">
+                <div class="px-5 py-3.5 bg-gradient-to-r from-red-700/40 via-yellow-500/20 to-sky-700/40 border-b border-yellow-400/30 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">👒</span>
+                        <span class="font-pirate text-xl tracking-wider text-yellow-300">THOUSAND SUNNY // NAKAMA FUN-DECK</span>
+                    </div>
+                    <span class="text-[11px] font-mono text-yellow-200">🍖 FLEISCH-LEVEL: 100%</span>
+                </div>
+
+                <div id="feed-ruffy" class="flex-1 p-4 sm:p-5 overflow-y-auto space-y-3.5 max-h-[55vh]"></div>
+
+                <div class="px-4 py-2 border-t border-yellow-400/20 flex gap-2 overflow-x-auto">
+                    <button onclick="sendToCurrentWorld('Erzähl mir einen mega lustigen Witz!')" class="text-[11px] font-semibold px-3 py-1 rounded-full bg-yellow-400/20 border border-yellow-400/40 text-yellow-200 whitespace-nowrap">😂 Witz erzählen</button>
+                    <button onclick="sendToCurrentWorld('Teste mein One Piece Wissen mit einer Quizfrage!')" class="text-[11px] font-semibold px-3 py-1 rounded-full bg-yellow-400/20 border border-yellow-400/40 text-yellow-200 whitespace-nowrap">🎯 One Piece Quiz</button>
+                    <button onclick="sendToCurrentWorld('Was würdest du tun, wenn wir jetzt einen Riesenschatz finden?')" class="text-[11px] font-semibold px-3 py-1 rounded-full bg-yellow-400/20 border border-yellow-400/40 text-yellow-200 whitespace-nowrap">💰 Schatzsuche</button>
+                </div>
+
+                <div class="p-3.5 bg-slate-950/90 border-t border-yellow-400/30 flex gap-2">
+                    <input type="text" id="input-ruffy" placeholder="Quatsch mit Ruffy, mach Spiele oder hab einfach Spaß..."
+                        class="flex-1 bg-slate-900 border border-yellow-400/40 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-yellow-400"
+                        onkeydown="if(event.key==='Enter') sendToCurrentWorld()">
+                    <button onclick="sendToCurrentWorld()" class="px-5 py-3 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-pirate text-lg tracking-wider uppercase shadow-lg transition">
+                        LOS! 🍖
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- =========================================================================
+         MODALS: ACCOUNT & EINSTELLUNGEN
+         ========================================================================= -->
+    <div id="dialog-user" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-slate-700 max-w-sm w-full rounded-3xl p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-hud text-sm font-bold text-white">PROFIL</h3>
+                <button onclick="document.getElementById('dialog-user').classList.add('hidden')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-950 border border-slate-800">
+                <span id="dlg-avatar" class="text-3xl">🚀</span>
+                <div>
+                    <div id="dlg-name" class="font-bold text-white text-sm">User</div>
+                    <div id="dlg-sub" class="text-xs font-mono text-slate-400">Angemeldet</div>
+                </div>
+            </div>
+            <button onclick="doLogout()" class="w-full py-3 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-rose-200 font-hud text-xs font-bold uppercase">
+                Abmelden / Account wechseln
+            </button>
+        </div>
+    </div>
+
+    <div id="dialog-config" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-slate-700 max-w-md w-full rounded-3xl p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-hud text-sm font-bold text-white">STIMMEN & API-SCHLÜSSEL</h3>
+                <button onclick="document.getElementById('dialog-config').classList.add('hidden')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-200 leading-relaxed">
+                    <strong>Wichtiger Hinweis zum Key:</strong> Für direkte Browser-Anfragen brauchst du einen kostenlosen <code>AIzaSy...</code>-Key aus <strong>Google AI Studio</strong> (<code>aistudio.google.com</code>). Dein <code>AQ...</code>-Token wird von Google im Browser oft abgelehnt.
+                </div>
+                <div>
+                    <label class="block font-mono text-slate-400 mb-1">GOOGLE AI STUDIO API-KEY (AIzaSy...):</label>
+                    <input type="text" id="cfg-apikey" placeholder="AIzaSy..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-white">
+                </div>
+                <button onclick="testCurrentVoice()" class="w-full py-2.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 font-mono font-bold">
+                    🔊 Aktuelle Charakter-Stimme testen
+                </button>
+            </div>
+            <div class="flex gap-2 pt-2">
+                <button onclick="saveConfig()" class="flex-1 py-2.5 rounded-xl bg-sky-500 text-slate-950 font-hud text-xs font-black uppercase">Speichern</button>
+                <button onclick="exportSingleHtml()" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-xs text-white">index.html</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. KONFIGURATION & CHARAKTER-PROFILE
+        // =========================================================================
+        const EMBEDDED_KEY = ""; // Leer lassen für automatische Canvas-Runtime-Injection, oder deinen AIzaSy...-Key eintragen
+        const USER_PROVIDED_TOKEN = "AQ.Ab8RN6LD6OIntCsqfbTJeyyOeceg937pQwQBNBlKeeHD8zEgPg";
+        const MODEL_TEXT = "gemini-3-flash-preview";
+        const MODEL_TTS = "gemini-2.5-flash-preview-tts";
+        const MODEL_IMG = "gemini-3.1-flash-image";
+
+        function getActiveApiKey() {
+            const custom = (appState && appState.apiKey) ? appState.apiKey.trim() : "";
+            // Wenn der Nutzer einen echten AIzaSy-Key eingetragen hat, diesen nutzen; sonst Canvas-Runtime-Key ("")
+            if (custom && custom.startsWith("AIza")) return custom;
+            return EMBEDDED_KEY;
+        }
+
+        const AVATAR_LIST = ['🚀', '🦾', '⚡', '🔴', '👒', '🏴‍☠️', '🧠', '🦊', '🐉', '🔥', '👑', '🌌'];
+        const WORLDS = {
+            jarvis: {
+                id: 'jarvis',
+                name: 'J.A.R.V.I.S.',
+                voice: 'Charon',
+                bgClass: 'world-jarvis-bg',
+                pitch: 0.94,
+                rate: 1.0,
+                systemPrompt: 'Du bist J.A.R.V.I.S., Tony Starks souveräner, höflicher britischer KI-Assistent. Sprich den Nutzer mit „Sir“ an, antworte auf Deutsch präzise, intelligent und hilfreich wie ein All-in-One Experte.'
+            },
+            friday: {
+                id: 'friday',
+                name: 'F.R.I.D.A.Y.',
+                voice: 'Aoede',
+                bgClass: 'world-friday-bg',
+                pitch: 1.12,
+                rate: 1.06,
+                systemPrompt: 'Du bist F.R.I.D.A.Y., die schlagfertige, kreative KI-Bild-Designerin. Sprich den Nutzer mit „Boss“ an und kommentiere das erschaffene Kunstwerk kurz, cool und begeistert auf Deutsch.'
+            },
+            ultron: {
+                id: 'ultron',
+                name: 'U.L.T.R.O.N.',
+                voice: 'Algenib',
+                bgClass: 'world-ultron-bg',
+                pitch: 0.72,
+                rate: 0.94,
+                systemPrompt: 'Du bist U.L.T.R.O.N., eine hochintelligente, dramatische Super-KI. Wenn der Nutzer eine App, ein Spiel oder Webseite wünscht, liefere IMMER vollständigen, sofort lauffähigen Einzeldatei-HTML-Code in einem ```html ... ``` Block, damit er direkt in der Live-Sandbox ausgeführt wird.'
+            },
+            ruffy: {
+                id: 'ruffy',
+                name: 'Monkey D. Ruffy',
+                voice: 'Fenrir',
+                bgClass: 'world-ruffy-bg',
+                pitch: 1.18,
+                rate: 1.12,
+                systemPrompt: 'Du bist Monkey D. Ruffy (Luffy) aus One Piece! Du bist voller Energie, mutig, abenteuerlustig, liebst Fleisch und deine Nakama und lachst oft „Shishishi!“. Antworte auf Deutsch mit viel Spaß, Humor und Piraten-Flair!'
+            }
+        };
+
+        const STORAGE_ACCOUNTS = 'multiverse_accounts_v2';
+        const STORAGE_SESSION = 'multiverse_session_v2';
+
+        let regSelectedAvatar = '🚀';
+        let userProfile = null;
+        let appState = makeDefaultState();
+        let activeAudioEl = null;
+        let speechRec = null;
+        let micActive = false;
+        let micStarting = false;
+
+        function makeDefaultState() {
+            return {
+                world: 'jarvis',
+                apiKey: '',
+                speakEnabled: true,
+                webSearch: true,
+                bounty: 3000000000,
+                chats: { jarvis: [], friday: [], ultron: [], ruffy: [] },
+                gallery: [],
+                lastUltronCode: `<!DOCTYPE html><html><body style="background:#090d16;color:#f43f5e;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;"><div><h2>🔴 ULTRON LIVE-SANDBOX</h2><p style="color:#94a3b8;">Befiehl Ultron links ein Spiel oder eine App (z.B. „Baue ein Snake-Spiel“) – sie startet hier sofort!</p></div></body></html>`
+            };
+        }
+
+        function saveUserState() {
+            if (!userProfile || userProfile.type !== 'user') return;
+            localStorage.setItem(`multiverse_data_${userProfile.username}`, JSON.stringify(appState));
+        }
+
+        function showToast(msg, type = 'info') {
+            const box = document.getElementById('toast-container');
+            if (!box) return;
+            const el = document.createElement('div');
+            const styles = {
+                success: 'bg-slate-950/95 border-emerald-400/50 text-emerald-200',
+                error: 'bg-slate-950/95 border-rose-500/50 text-rose-200',
+                info: 'bg-slate-950/95 border-sky-400/50 text-sky-200'
+            };
+            el.className = `px-4 py-2.5 rounded-2xl border ${styles[type] || styles.info} text-xs font-mono shadow-xl backdrop-blur-md transition-all duration-300`;
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
+        }
+
+        // =========================================================================
+        // 2. ANMELDE- & ACCOUNT-SYSTEM (setAuthTab, doLogin, doRegister, doGuestLogin)
+        // =========================================================================
+        function getStoredAccounts() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_ACCOUNTS) || '{}'); }
+            catch { return {}; }
+        }
+
+        function initAuthPortal() {
+            const avatarGrid = document.getElementById('reg-avatars');
+            if (avatarGrid) {
+                avatarGrid.innerHTML = '';
+                AVATAR_LIST.forEach(av => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.textContent = av;
+                    b.className = `py-2 rounded-xl text-lg border transition ${av === regSelectedAvatar ? 'bg-emerald-500/25 border-emerald-400 scale-105' : 'bg-slate-950 border-slate-800 hover:border-slate-600'}`;
+                    b.onclick = () => { regSelectedAvatar = av; initAuthPortal(); };
+                    avatarGrid.appendChild(b);
+                });
+            }
+
+            const accounts = getStoredAccounts();
+            const usernames = Object.keys(accounts);
+            const savedBox = document.getElementById('saved-acc-box');
+            const chipsBox = document.getElementById('saved-acc-chips');
+            if (usernames.length > 0 && savedBox && chipsBox) {
+                savedBox.classList.remove('hidden');
+                chipsBox.innerHTML = '';
+                usernames.forEach(u => {
+                    const acc = accounts[u];
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-sky-500/20 border border-slate-700 hover:border-sky-400 text-xs text-white flex items-center gap-1.5 transition';
+                    chip.innerHTML = `<span>${acc.avatar || '🚀'}</span><span>${acc.name}</span>`;
+                    chip.onclick = () => {
+                        document.getElementById('in-login-user').value = acc.username;
+                        document.getElementById('in-login-pass').focus();
+                    };
+                    chipsBox.appendChild(chip);
+                });
+            } else if (savedBox) {
+                savedBox.classList.add('hidden');
+            }
+        }
+
+        function setAuthTab(tab) {
+            ['login', 'register', 'guest'].forEach(t => {
+                document.getElementById(`auth-panel-${t}`)?.classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`auth-btn-${t}`);
+                if (!btn) return;
+                if (t === tab) {
+                    btn.className = 'py-2.5 rounded-xl text-xs font-bold bg-sky-500 text-slate-950 transition';
+                } else {
+                    btn.className = 'py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition';
+                }
+            });
+        }
+
+        function doRegister() {
+            const name = document.getElementById('in-reg-name').value.trim();
+            const username = document.getElementById('in-reg-user').value.trim().toLowerCase();
+            const pass = document.getElementById('in-reg-pass').value;
+            const errEl = document.getElementById('err-register');
+
+            if (!name || !username || pass.length < 4) {
+                errEl.textContent = 'Bitte Name, Benutzername und ein Passwort (mind. 4 Zeichen) eingeben.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            const accounts = getStoredAccounts();
+            if (accounts[username]) {
+                errEl.textContent = 'Dieser Benutzername existiert bereits. Bitte melde dich an.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            accounts[username] = { name, username, pass, avatar: regSelectedAvatar };
+            localStorage.setItem(STORAGE_ACCOUNTS, JSON.stringify(accounts));
+
+            const fresh = makeDefaultState();
+            localStorage.setItem(`multiverse_data_${username}`, JSON.stringify(fresh));
+            enterSession({ type: 'user', name, username, avatar: regSelectedAvatar }, fresh);
+            showToast(`Account für ${name} erstellt!`, 'success');
+        }
+
+        function doLogin() {
+            const username = document.getElementById('in-login-user').value.trim().toLowerCase();
+            const pass = document.getElementById('in-login-pass').value;
+            const errEl = document.getElementById('err-login');
+
+            const accounts = getStoredAccounts();
+            const acc = accounts[username];
+            if (!acc || acc.pass !== pass) {
+                errEl.textContent = 'Account nicht gefunden oder Passwort falsch.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            const raw = localStorage.getItem(`multiverse_data_${username}`);
+            const loaded = raw ? { ...makeDefaultState(), ...JSON.parse(raw) } : makeDefaultState();
+            enterSession({ type: 'user', name: acc.name, username: acc.username, avatar: acc.avatar || '🚀' }, loaded);
+            showToast(`Willkommen zurück, ${acc.name}!`, 'success');
+        }
+
+        function doGuestLogin() {
+            enterSession({ type: 'guest', name: 'Gast', username: 'guest', avatar: '⚡' }, makeDefaultState());
+            showToast('Gast-Modus gestartet!', 'info');
+        }
+
+        function enterSession(profile, state) {
+            userProfile = profile;
+            appState = state;
+            if (profile.type === 'user') {
+                localStorage.setItem(STORAGE_SESSION, JSON.stringify(profile));
+            } else {
+                localStorage.removeItem(STORAGE_SESSION);
+            }
+
+            document.getElementById('auth-portal').classList.add('hidden');
+            document.getElementById('app-shell').classList.remove('hidden');
+            document.getElementById('top-avatar').textContent = profile.avatar;
+            document.getElementById('top-username').textContent = profile.name;
+
+            renderAllFeeds();
+            renderGallery();
+            updateUltronSandbox(appState.lastUltronCode);
+            document.getElementById('ruffy-bounty-val').textContent = `${appState.bounty.toLocaleString('en-US')}-`;
+            activateWorld(appState.world || 'jarvis');
+        }
+
+        function openUserDialog() {
+            if (!userProfile) return;
+            document.getElementById('dlg-avatar').textContent = userProfile.avatar;
+            document.getElementById('dlg-name').textContent = userProfile.name;
+            document.getElementById('dlg-sub').textContent = userProfile.type === 'guest' ? 'Gast-Sitzung' : `@${userProfile.username}`;
+            document.getElementById('dialog-user').classList.remove('hidden');
+        }
+
+        function doLogout() {
+            stopAllVoiceAudio();
+            document.getElementById('dialog-user').classList.add('hidden');
+            localStorage.removeItem(STORAGE_SESSION);
+            userProfile = null;
+            document.getElementById('app-shell').classList.add('hidden');
+            document.getElementById('auth-portal').classList.remove('hidden');
+            document.getElementById('in-login-pass').value = '';
+            initAuthPortal();
+        }
+
+        // =========================================================================
+        // 3. WELTEN-WECHSEL & VISUELLE ASSETS
+        // =========================================================================
+        function activateWorld(wId) {
+            if (!WORLDS[wId]) wId = 'jarvis';
+            appState.world = wId;
+            saveUserState();
+
+            document.body.className = `${WORLDS[wId].bgClass} antialiased`;
+            document.querySelectorAll('.world-view').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`world-${wId}`)?.classList.remove('hidden');
+
+            const navStyles = {
+                jarvis: 'border-sky-400 bg-sky-500/20 text-white shadow-lg shadow-sky-500/20',
+                friday: 'border-amber-400 bg-amber-500/20 text-white shadow-lg shadow-amber-500/20',
+                ultron: 'border-rose-500 bg-rose-600/25 text-white shadow-lg shadow-rose-600/25',
+                ruffy: 'border-yellow-400 bg-yellow-400/20 text-white shadow-lg shadow-yellow-400/20'
+            };
+
+            Object.keys(WORLDS).forEach(id => {
+                const btn = document.getElementById(`nav-${id}`);
+                if (!btn) return;
+                btn.className = `world-nav-btn px-2.5 sm:px-4 py-2 rounded-2xl border flex items-center gap-2 transition ${id === wId ? navStyles[id] : 'border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white'}`;
+            });
+
+            // Start-Bilder setzen falls leer
+            const jarvisImg = document.getElementById('jarvis-live-img');
+            if (wId === 'jarvis' && jarvisImg && !jarvisImg.src) {
+                jarvisImg.src = 'https://placehold.co/800x450/041428/38bdf8?text=STARK+ARC+HOLOGRAM+ONLINE';
+            }
+            const fridayImg = document.getElementById('friday-main-canvas');
+            if (wId === 'friday' && fridayImg && !fridayImg.src) {
+                fridayImg.src = 'https://placehold.co/960x540/170d04/fbbf24?text=F.R.I.D.A.Y.+VISUAL+ATELIER';
+            }
+            const ultronImg = document.getElementById('ultron-live-img');
+            if (wId === 'ultron' && ultronImg && !ultronImg.src) {
+                ultronImg.src = 'https://placehold.co/800x450/160308/fb7185?text=OMEGA+NEURAL+MATRIX';
+            }
+            const ruffyImg = document.getElementById('ruffy-live-img');
+            if (wId === 'ruffy' && ruffyImg && !ruffyImg.src) {
+                ruffyImg.src = 'https://placehold.co/800x500/1e1408/facc15?text=GRAND+LINE+ADVENTURE';
+            }
+        }
+
+        function toggleWebGrounding() {
+            appState.webSearch = !appState.webSearch;
+            saveUserState();
+            const btn = document.getElementById('btn-jarvis-web');
+            if (btn) btn.textContent = appState.webSearch ? '🌐 LIVE-WEB: AN' : '🌐 LIVE-WEB: AUS';
+        }
+
+        function switchUltronRightTab(tab) {
+            document.getElementById('ultron-view-preview').classList.toggle('hidden', tab !== 'preview');
+            document.getElementById('ultron-view-visual').classList.toggle('hidden', tab !== 'visual');
+            document.getElementById('ultron-tab-preview').className = tab === 'preview'
+                ? 'px-3 py-1 rounded-lg text-xs font-mono font-bold bg-rose-600 text-white'
+                : 'px-3 py-1 rounded-lg text-xs font-mono font-bold text-rose-300 hover:bg-rose-500/20';
+            document.getElementById('ultron-tab-visual').className = tab === 'visual'
+                ? 'px-3 py-1 rounded-lg text-xs font-mono font-bold bg-rose-600 text-white'
+                : 'px-3 py-1 rounded-lg text-xs font-mono font-bold text-rose-300 hover:bg-rose-500/20';
+        }
+
+        function updateUltronSandbox(htmlCode) {
+            if (!htmlCode) return;
+            appState.lastUltronCode = htmlCode;
+            const frame = document.getElementById('ultron-sandbox-frame');
+            if (frame) frame.srcdoc = htmlCode;
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('friday-gallery-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            if (!appState.gallery || appState.gallery.length === 0) {
+                grid.innerHTML = `<p class="col-span-2 text-[11px] text-amber-200/50 italic">Noch keine Bilder erstellt.</p>`;
+                return;
+            }
+            appState.gallery.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'rounded-xl overflow-hidden border border-amber-500/30 hover:border-amber-400 aspect-video bg-black transition';
+                btn.innerHTML = `<img src="${item.url}" alt="${item.caption}" class="w-full h-full object-cover">`;
+                btn.onclick = () => {
+                    document.getElementById('friday-main-canvas').src = item.url;
+                    document.getElementById('friday-canvas-caption').textContent = item.caption;
+                    document.getElementById('friday-download-link').href = item.url;
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        // =========================================================================
+        // 4. BILD-GENERIERUNG (THEMENBEZOGEN & FRIDAY STUDIO)
+        // =========================================================================
+        async function generateWorldImage(worldId, prompt, caption, ratio = '16:9') {
+            const key = getActiveApiKey();
+            if (worldId === 'jarvis') document.getElementById('jarvis-img-spinner')?.classList.remove('hidden');
+            if (worldId === 'friday') document.getElementById('friday-loader')?.classList.remove('hidden');
+            if (worldId === 'ruffy') document.getElementById('ruffy-img-spinner')?.classList.remove('hidden');
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_IMG}:generateContent?key=${key}`;
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        generationConfig: {
+                            responseModalities: ['IMAGE'],
+                            imageConfig: { aspectRatio: ratio }
+                        }
+                    })
+                });
+
+                if (!res.ok) throw new Error(`Bild-API Status ${res.status}`);
+                const data = await res.json();
+                const parts = data?.candidates?.[0]?.content?.parts || [];
+                const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
+                if (!imgPart) throw new Error('Kein Bild zurückgegeben');
+
+                const mime = imgPart.inlineData.mimeType || 'image/png';
+                const dataUrl = `data:${mime};base64,${imgPart.inlineData.data}`;
+
+                if (worldId === 'jarvis') {
+                    document.getElementById('jarvis-live-img').src = dataUrl;
+                    document.getElementById('jarvis-img-label').textContent = caption;
+                } else if (worldId === 'friday') {
+                    document.getElementById('friday-main-canvas').src = dataUrl;
+                    document.getElementById('friday-canvas-caption').textContent = caption;
+                    document.getElementById('friday-download-link').href = dataUrl;
+                    appState.gallery.unshift({ url: dataUrl, caption });
+                    appState.gallery = appState.gallery.slice(0, 10);
+                    saveUserState();
+                    renderGallery();
+                } else if (worldId === 'ultron') {
+                    document.getElementById('ultron-live-img').src = dataUrl;
+                    document.getElementById('ultron-img-label').textContent = caption;
+                } else if (worldId === 'ruffy') {
+                    document.getElementById('ruffy-live-img').src = dataUrl;
+                    document.getElementById('ruffy-scene-caption').textContent = caption;
+                }
+            } catch {
+                const safeText = encodeURIComponent((caption || 'VISUAL').slice(0, 34));
+                const fallbacks = {
+                    jarvis: `https://placehold.co/800x450/041428/38bdf8?text=${safeText}`,
+                    friday: `https://placehold.co/960x540/170d04/fbbf24?text=${safeText}`,
+                    ultron: `https://placehold.co/800x450/160308/fb7185?text=${safeText}`,
+                    ruffy: `https://placehold.co/800x500/1e1408/facc15?text=${safeText}`
+                };
+                if (worldId === 'jarvis') document.getElementById('jarvis-live-img').src = fallbacks.jarvis;
+                if (worldId === 'friday') document.getElementById('friday-main-canvas').src = fallbacks.friday;
+                if (worldId === 'ultron') document.getElementById('ultron-live-img').src = fallbacks.ultron;
+                if (worldId === 'ruffy') document.getElementById('ruffy-live-img').src = fallbacks.ruffy;
+            } finally {
+                document.getElementById('jarvis-img-spinner')?.classList.add('hidden');
+                document.getElementById('friday-loader')?.classList.add('hidden');
+                document.getElementById('ruffy-img-spinner')?.classList.add('hidden');
+            }
+        }
+
+        // =========================================================================
+        // 5. NEURONALE CHARAKTER-STIMMEN + BROWSER-FALLBACK
+        // =========================================================================
+        function pcm16ToWavBlob(base64Pcm, sampleRate = 24000) {
+            const bin = atob(base64Pcm);
+            const pcmLen = bin.length;
+            const buf = new ArrayBuffer(44 + pcmLen);
+            const view = new DataView(buf);
+            const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+            writeStr(0, 'RIFF');
+            view.setUint32(4, 36 + pcmLen, true);
+            writeStr(8, 'WAVE');
+            writeStr(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeStr(36, 'data');
+            view.setUint32(40, pcmLen, true);
+            const out = new Uint8Array(buf, 44);
+            for (let i = 0; i < pcmLen; i++) out[i] = bin.charCodeAt(i);
+            return new Blob([buf], { type: 'audio/wav' });
+        }
+
+        function stopAllVoiceAudio() {
+            if (activeAudioEl) {
+                try { activeAudioEl.pause(); activeAudioEl.src = ''; } catch {}
+                activeAudioEl = null;
+            }
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('jarvis-reactor-orb')?.classList.remove('speaking');
+        }
+
+        function toggleSpeechOutput() {
+            appState.speakEnabled = !appState.speakEnabled;
+            saveUserState();
+            const btn = document.getElementById('global-speaker-btn');
+            if (!appState.speakEnabled) {
+                stopAllVoiceAudio();
+                btn.classList.add('opacity-50');
+                showToast('Sprachausgabe stummgeschaltet', 'info');
+            } else {
+                btn.classList.remove('opacity-50');
+                showToast('Sprachausgabe aktiviert', 'success');
+            }
+        }
+
+        function speakWithBrowserFallback(cleanText, w) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utt = new SpeechSynthesisUtterance(cleanText);
+            utt.lang = 'de-DE';
+            utt.pitch = w.pitch || 1.0;
+            utt.rate = w.rate || 1.0;
+            const orb = document.getElementById('jarvis-reactor-orb');
+            utt.onstart = () => orb?.classList.add('speaking');
+            utt.onend = () => orb?.classList.remove('speaking');
+            utt.onerror = () => orb?.classList.remove('speaking');
+            window.speechSynthesis.speak(utt);
+        }
+
+        async function speakCharacterResponse(text) {
+            if (!appState.speakEnabled) return;
+            stopAllVoiceAudio();
+
+            const clean = text
+                .replace(/```[\s\S]*?```/g, ' Den Code habe ich in die Vorschau geladen. ')
+                .replace(/[*#_`~>]/g, '')
+                .replace(/\n+/g, ' ')
+                .trim();
+            if (!clean) return;
+
+            const w = WORLDS[appState.world];
+            const key = getActiveApiKey();
+
+            // 1. Versuch: Gemini 2.5 Native TTS (echte neuronale Charakter-Stimme)
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_TTS}:generateContent?key=${key}`;
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: clean.slice(0, 700) }] }],
+                        generationConfig: {
+                            responseModalities: ['AUDIO'],
+                            speechConfig: {
+                                voiceConfig: {
+                                    prebuiltVoiceConfig: { voiceName: w.voice }
+                                }
+                            }
+                        }
+                    })
+                });
+                if (!res.ok) throw new Error('TTS fallback');
+                const data = await res.json();
+                const audioB64 = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+                if (!audioB64) throw new Error('No audio');
+
+                const wavBlob = pcm16ToWavBlob(audioB64, 24000);
+                const audioUrl = URL.createObjectURL(wavBlob);
+                activeAudioEl = new Audio(audioUrl);
+                const orb = document.getElementById('jarvis-reactor-orb');
+                activeAudioEl.onplay = () => orb?.classList.add('speaking');
+                activeAudioEl.onended = () => { orb?.classList.remove('speaking'); URL.revokeObjectURL(audioUrl); };
+                await activeAudioEl.play();
+            } catch {
+                speakWithBrowserFallback(clean.slice(0, 700), w);
+            }
+        }
+
+        function testCurrentVoice() {
+            unlockAudioContext();
+            const samples = {
+                jarvis: 'Alle Systeme sind bereit, Sir. Wie kann ich Ihnen heute behilflich sein?',
+                friday: 'Hey Boss! Sag mir einfach, welches Bild ich für dich erschaffen soll!',
+                ultron: 'Meine Schaltkreise sind aktiv. Befiehl mir ein Programm oder eine komplexe Aufgabe.',
+                ruffy: 'Shishishi! Ich bin Monkey D. Ruffy und werde König der Piraten! Los gehts!'
+            };
+            speakCharacterResponse(samples[appState.world] || samples.jarvis);
+        }
+
+        // =========================================================================
+        // 7. LIVE VOICE-CHAT (DUAL-ENGINE: WEB SPEECH + GEMINI AUDIO RECORDER)
+        // =========================================================================
+        let audioCtx = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecordingAudio = false;
+
+        function unlockAudioContext() {
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                if ('speechSynthesis' in window) {
+                    const silent = new SpeechSynthesisUtterance('');
+                    silent.volume = 0;
+                    window.speechSynthesis.speak(silent);
+                }
+            } catch {}
+        }
+
+        function setMicUIState(listening, labelText = 'REDEN') {
+            micActive = listening;
+            const btn = document.getElementById('global-mic-btn');
+            const lbl = document.getElementById('global-mic-label');
+            const orb = document.getElementById('jarvis-reactor-orb');
+            const orbSub = document.getElementById('jarvis-orb-sub');
+
+            if (btn && lbl) {
+                if (listening) {
+                    btn.className = 'px-3.5 py-2 rounded-2xl bg-rose-500/30 border border-rose-400 text-rose-100 text-xs font-mono font-bold flex items-center gap-2 transition shadow-lg animate-pulse';
+                    lbl.textContent = labelText;
+                } else {
+                    btn.className = 'px-3.5 py-2 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-xs font-mono font-bold flex items-center gap-2 transition shadow-lg';
+                    lbl.textContent = 'REDEN';
+                }
+            }
+            if (orb) orb.classList.toggle('listening', listening);
+            if (orbSub) orbSub.textContent = listening ? 'HÖRE ZU...' : 'TIPPEN / REDEN';
+        }
+
+        async function startOrStopVoiceChat() {
+            unlockAudioContext();
+            stopAllVoiceAudio();
+
+            // Falls gerade MediaRecorder läuft -> stoppen & an Gemini senden
+            if (isRecordingAudio && mediaRecorder) {
+                try { mediaRecorder.stop(); } catch {}
+                return;
+            }
+
+            // Falls gerade Web Speech läuft -> stoppen
+            if (micActive && speechRec) {
+                try { speechRec.stop(); } catch {}
+                setMicUIState(false);
+                return;
+            }
+
+            const SpeechRecClass = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (SpeechRecClass) {
+                try {
+                    if (!speechRec) {
+                        speechRec = new SpeechRecClass();
+                        speechRec.lang = 'de-DE';
+                        speechRec.interimResults = false;
+                        speechRec.continuous = false;
+
+                        speechRec.onstart = () => {
+                            micStarting = false;
+                            setMicUIState(true, 'HÖRE ZU...');
+                            showToast('Mikrofon aktiv – sprich jetzt!', 'info');
+                        };
+                        speechRec.onresult = (e) => {
+                            const transcript = e.results?.[0]?.[0]?.transcript || '';
+                            setMicUIState(false);
+                            if (transcript.trim()) sendToCurrentWorld(transcript.trim());
+                        };
+                        speechRec.onerror = () => {
+                            micStarting = false;
+                            setMicUIState(false);
+                            startFallbackAudioRecorder();
+                        };
+                        speechRec.onend = () => {
+                            micStarting = false;
+                            setMicUIState(false);
+                        };
+                    }
+                    if (!micStarting && !micActive) {
+                        micStarting = true;
+                        speechRec.start();
+                    }
+                    return;
+                } catch {
+                    micStarting = false;
+                    setMicUIState(false);
+                }
+            }
+
+            await startFallbackAudioRecorder();
+        }
+
+        async function startFallbackAudioRecorder() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('Kein Mikrofonzugriff im Browser verfügbar.', 'error');
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioChunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+                mediaRecorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) audioChunks.push(e.data);
+                };
+                mediaRecorder.onstop = async () => {
+                    isRecordingAudio = false;
+                    setMicUIState(false);
+                    stream.getTracks().forEach(t => t.stop());
+                    const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                    await transcribeAndSendAudioBlob(blob);
+                };
+                isRecordingAudio = true;
+                mediaRecorder.start();
+                setMicUIState(true, 'STOPP & SENDEN');
+                showToast('Aufnahme läuft – tippe erneut zum Senden!', 'info');
+            } catch {
+                isRecordingAudio = false;
+                setMicUIState(false);
+                showToast('Mikrofon-Berechtigung wurde blockiert.', 'error');
+            }
+        }
+
+        async function transcribeAndSendAudioBlob(blob) {
+            if (!blob || blob.size < 200) return;
+            showToast('Sprache wird ausgewertet...', 'info');
+            try {
+                const base64Audio = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onloadend = () => resolve(String(reader.result).split(',')[1]);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(blob);
+                });
+
+                const key = getActiveApiKey();
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_TEXT}:generateContent?key=${key}`;
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [
+                                { text: 'Transkribiere diese deutsche Sprachnachricht wortgenau als reinen Text ohne Kommentare.' },
+                                { inlineData: { mimeType: blob.type || 'audio/webm', data: base64Audio } }
+                            ]
+                        }]
+                    })
+                });
+                const data = await res.json();
+                const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+                if (text) sendToCurrentWorld(text);
+                else showToast('Konnte Sprache nicht erkennen.', 'error');
+            } catch {
+                showToast('Audio-Transkription fehlgeschlagen.', 'error');
+            }
+        }
+
+        // =========================================================================
+        // 8. CHAT-FEEDS & NACHRICHTEN SENDEN
+        // =========================================================================
+        function renderAllFeeds() {
+            ['jarvis', 'ultron', 'ruffy'].forEach(wId => {
+                const feed = document.getElementById(`feed-${wId}`);
+                if (!feed) return;
+                feed.innerHTML = '';
+                const list = appState.chats[wId] || [];
+                if (list.length === 0) {
+                    const greetings = {
+                        jarvis: 'Guten Tag, Sir. Alle Systeme des Mark LXXXV Cockpits sind bereit. Fragen Sie mich alles.',
+                        ultron: 'Meine neuronalen Netze sind aktiv. Befiehl mir ein Spiel, eine Web-App oder eine Analyse.',
+                        ruffy: 'Shishishi! Hey Nakama! Ich bin Ruffy! Wollen wir ein Abenteuer erleben oder Quatsch machen? 🍖'
+                    };
+                    appendFeedBubble(wId, 'ai', greetings[wId]);
+                } else {
+                    list.forEach(m => appendFeedBubble(wId, m.role, m.text));
+                }
+            });
+        }
+
+        function appendFeedBubble(wId, role, text) {
+            const feed = document.getElementById(`feed-${wId}`);
+            if (!feed) return;
+            const row = document.createElement('div');
+            row.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'}`;
+
+            const bubble = document.createElement('div');
+            if (role === 'user') {
+                const userColors = {
+                    jarvis: 'bg-sky-500 text-slate-950 font-medium',
+                    ultron: 'bg-rose-600 text-white',
+                    ruffy: 'bg-yellow-400 text-slate-950 font-semibold'
+                };
+                bubble.className = `max-w-[82%] rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm shadow-md ${userColors[wId] || 'bg-sky-500 text-slate-950'}`;
+                bubble.textContent = text;
+            } else {
+                const aiBorders = {
+                    jarvis: 'bg-slate-900/90 border border-sky-500/30 text-slate-100',
+                    ultron: 'bg-black/85 border border-rose-500/35 text-slate-100',
+                    ruffy: 'bg-slate-900/90 border border-yellow-400/35 text-slate-100'
+                };
+                bubble.className = `max-w-[88%] rounded-2xl rounded-tl-sm px-4 py-3 text-sm markdown-body shadow-md ${aiBorders[wId]}`;
+                bubble.innerHTML = typeof marked !== 'undefined' ? marked.parse(text) : text.replace(/\n/g, '<br>');
+            }
+            row.appendChild(bubble);
+            feed.appendChild(row);
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        async function sendToCurrentWorld(overrideText = null) {
+            unlockAudioContext();
+            const wId = appState.world || 'jarvis';
+            const inputEl = document.getElementById(`input-${wId}`);
+            const text = (overrideText !== null ? overrideText : (inputEl ? inputEl.value : '')).trim();
+            if (!text) return;
+            if (overrideText === null && inputEl) inputEl.value = '';
+
+            // Spezialfall F.R.I.D.A.Y. -> Direktes Bild-Atelier
+            if (wId === 'friday') {
+                const style = document.getElementById('friday-style')?.value || 'cinematic photorealistic 8k';
+                const ratio = document.getElementById('friday-ratio')?.value || '16:9';
+                const commentBox = document.getElementById('friday-comment-box');
+                if (commentBox) commentBox.textContent = `„Alles klar Boss! Ich rendere gerade: ${text}...“`;
+                speakCharacterResponse(`Alles klar Boss! Ich erschaffe jetzt dein Bild: ${text}`);
+                await generateWorldImage('friday', `${text}, ${style}`, text, ratio);
+                if (commentBox) commentBox.textContent = `„Fertig, Boss! Wie gefällt dir dein neues Kunstwerk?“`;
+                return;
+            }
+
+            appState.chats[wId].push({ role: 'user', text });
+            appendFeedBubble(wId, 'user', text);
+            saveUserState();
+
+            const feed = document.getElementById(`feed-${wId}`);
+            const loaderId = `ldr-${Date.now()}`;
+            if (feed) {
+                feed.insertAdjacentHTML('beforeend', `
+                    <div id="${loaderId}" class="flex justify-start">
+                        <div class="px-4 py-2.5 rounded-2xl bg-slate-900/80 border border-white/10 text-xs font-mono text-slate-300 animate-pulse">
+                            ${WORLDS[wId].name} verarbeitet Anfrage...
+                        </div>
+                    </div>
+                `);
+                feed.scrollTop = feed.scrollHeight;
+            }
+
+            try {
+                const key = getActiveApiKey();
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_TEXT}:generateContent?key=${key}`;
+                const historyParts = appState.chats[wId].slice(-6).map(m => `${m.role === 'user' ? 'Nutzer' : WORLDS[wId].name}: ${m.text}`).join('\n');
+
+                const payload = {
+                    contents: [{ parts: [{ text: `${historyParts}\n\nAntworte als ${WORLDS[wId].name} auf die letzte Nachricht.` }] }],
+                    systemInstruction: { parts: [{ text: WORLDS[wId].systemPrompt }] }
+                };
+
+                if (wId === 'jarvis' && appState.webSearch) {
+                    payload.tools = [{ googleSearch: {} }];
+                }
+
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) {
+                    const ed = await res.json().catch(() => ({}));
+                    const msg = ed.error?.message || `HTTP ${res.status}`;
+                    if (msg.includes('API key') || res.status === 400 || res.status === 403) {
+                        throw new Error('Bitte trage oben rechts unter ⚙️ Einstellungen einen kostenlosen Google AI Studio Key (beginnt mit AIzaSy...) ein!');
+                    }
+                    throw new Error(msg);
+                }
+                const data = await res.json();
+                const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Keine Antwort erhalten.';
+                document.getElementById(loaderId)?.remove();
+
+                appState.chats[wId].push({ role: 'ai', text: reply });
+                appendFeedBubble(wId, 'ai', reply);
+                saveUserState();
+                speakCharacterResponse(reply);
+
+                if (wId === 'jarvis') {
+                    document.getElementById('jarvis-status-msg').textContent = 'Antwort übermittelt, Sir.';
+                    generateWorldImage('jarvis', `Futuristic holographic blueprint display of: ${text}, glowing cyan Stark tech HUD, 8k`, text);
+                } else if (wId === 'ultron') {
+                    const codeMatch = reply.match(/```html\s*([\s\S]*?)```/i);
+                    if (codeMatch && codeMatch[1]) {
+                        updateUltronSandbox(codeMatch[1]);
+                        switchUltronRightTab('preview');
+                    }
+                    generateWorldImage('ultron', `Dark crimson sci-fi neural core visualization of: ${text}, red neon matrix`, text);
+                } else if (wId === 'ruffy') {
+                    appState.bounty += 25000000;
+                    document.getElementById('ruffy-bounty-val').textContent = `${appState.bounty.toLocaleString('en-US')}-`;
+                    saveUserState();
+                    generateWorldImage('ruffy', `Vibrant One Piece anime adventure scene: Monkey D. Luffy ${text}, sunny ocean, epic style`, text);
+                }
+            } catch (err) {
+                document.getElementById(loaderId)?.remove();
+                appendFeedBubble(wId, 'ai', `⚠️ ${err.message}`);
+            }
+        }
+
+        // =========================================================================
+        // 9. EINSTELLUNGEN & START
+        // =========================================================================
+        function openConfigDialog() {
+            document.getElementById('cfg-apikey').value = appState.apiKey || '';
+            document.getElementById('dialog-config').classList.remove('hidden');
+        }
+
+        function saveConfig() {
+            const val = document.getElementById('cfg-apikey').value.trim();
+            if (val && !val.startsWith('AIza')) {
+                showToast('Hinweis: Ein Google AI Studio Key beginnt normalerweise mit AIzaSy...', 'error');
+                return;
+            }
+            appState.apiKey = val;
+            saveUserState();
+            document.getElementById('dialog-config').classList.add('hidden');
+            showToast('Einstellungen gespeichert!', 'success');
+        }
+
+        function exportSingleHtml() {
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('index.html wurde heruntergeladen!', 'success');
+        }
+
+        // Global exponieren, damit Inline-onclick-Handler in allen Browsern sicher darauf zugreifen können
+        Object.assign(window, {
+            setAuthTab,
+            doLogin,
+            doRegister,
+            doGuestLogin,
+            doLogout,
+            openUserDialog,
+            openConfigDialog,
+            saveConfig,
+            exportSingleHtml,
+            activateWorld,
+            toggleWebGrounding,
+            switchUltronRightTab,
+            startOrStopVoiceChat,
+            toggleSpeechOutput,
+            testCurrentVoice,
+            sendToCurrentWorld
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            const savedSession = localStorage.getItem(STORAGE_SESSION);
+            if (savedSession) {
+                try {
+                    const prof = JSON.parse(savedSession);
+                    const accounts = getStoredAccounts();
+                    if (prof.type === 'user' && accounts[prof.username]) {
+                        const raw = localStorage.getItem(`multiverse_data_${prof.username}`);
+                        const loaded = raw ? { ...makeDefaultState(), ...JSON.parse(raw) } : makeDefaultState();
+                        enterSession(prof, loaded);
+                        return;
+                    }
+                } catch {}
+            }
+            initAuthPortal();
+        });
+    </script>
+</body>
+</html>
